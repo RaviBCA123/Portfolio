@@ -4,9 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Raviraj Salunkhe - Full Stack Developer</title>
+    <title>Raviraj Salunkhe - Software Developer Engineer</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <style>
         :root {
@@ -15,23 +16,38 @@
             --secondary: #06d6a0;
             --accent: #ffd166;
             --dark: #1f2937;
+            --darker: #0f172a;
             --light: #f8f9fa;
             --gray: #6c757d;
             --transition: all 0.3s ease;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.12);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
+            font-family: 'Poppins', sans-serif;
             background-color: var(--light);
             color: var(--dark);
             line-height: 1.6;
             overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
         }
 
         .container {
@@ -42,13 +58,19 @@
 
         /* Header & Navigation */
         header {
-            background-color: rgba(255, 255, 255, 0.95);
+            background-color: rgba(255, 255, 255, 0.98);
             box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
             position: fixed;
             width: 100%;
             top: 0;
             z-index: 1000;
             backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
         }
 
         nav {
@@ -56,6 +78,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 20px 0;
+            transition: var(--transition);
         }
 
         .logo {
@@ -68,6 +91,9 @@
 
         .logo span {
             color: var(--secondary);
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
         .nav-links {
@@ -86,6 +112,7 @@
             transition: var(--transition);
             position: relative;
             padding: 5px 0;
+            font-size: 0.95rem;
         }
 
         .nav-links a::after {
@@ -95,7 +122,7 @@
             left: 0;
             width: 0;
             height: 2px;
-            background-color: var(--primary);
+            background: linear-gradient(to right, var(--primary), var(--secondary));
             transition: var(--transition);
         }
 
@@ -107,14 +134,24 @@
             width: 100%;
         }
 
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
         /* Hero Section */
         .hero {
-            padding: 180px 0 100px;
+            padding: 200px 0 120px;
             display: flex;
             align-items: center;
             gap: 50px;
             position: relative;
             overflow: hidden;
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.05) 0%, rgba(6, 214, 160, 0.05) 100%);
         }
 
         .hero::before {
@@ -125,7 +162,7 @@
             width: 600px;
             height: 600px;
             border-radius: 50%;
-            background: linear-gradient(135deg, rgba(67, 97, 238, 0.1) 0%, rgba(6, 214, 160, 0.1) 100%);
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.08) 0%, rgba(6, 214, 160, 0.08) 100%);
             z-index: -1;
         }
 
@@ -141,23 +178,39 @@
         }
 
         .hero-image img {
-            width: 320px;
-            height: 320px;
+            width: 350px;
+            height: 350px;
             border-radius: 50%;
             object-fit: cover;
             border: 5px solid white;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            box-shadow: var(--shadow);
             transition: var(--transition);
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            animation: pulse 3s infinite;
         }
 
         .hero-image img:hover {
-            transform: scale(1.03);
+            transform: scale(1.05);
         }
 
         .hero h1 {
             font-size: 3.5rem;
             margin-bottom: 15px;
-            color: var(--dark);
+            color: var(--darker);
             line-height: 1.2;
         }
 
@@ -175,14 +228,34 @@
             max-width: 90%;
         }
 
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .badge {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            padding: 6px 15px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid rgba(67, 97, 238, 0.2);
+        }
+
         .hero-buttons {
             display: flex;
             gap: 15px;
         }
 
         .btn {
-            display: inline-block;
-            padding: 12px 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 32px;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 500;
@@ -190,16 +263,16 @@
             cursor: pointer;
             border: none;
             outline: none;
+            font-size: 1rem;
         }
 
         .btn-primary {
-            background-color: var(--primary);
+            background: linear-gradient(45deg, var(--primary), var(--primary-dark));
             color: white;
             box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
         }
 
         .btn-primary:hover {
-            background-color: var(--primary-dark);
             transform: translateY(-3px);
             box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
         }
@@ -227,7 +300,7 @@
 
         .section-title h2 {
             font-size: 2.8rem;
-            color: var(--dark);
+            color: var(--darker);
             position: relative;
             display: inline-block;
             padding-bottom: 15px;
@@ -245,6 +318,14 @@
             border-radius: 2px;
         }
 
+        .section-subtitle {
+            text-align: center;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 50px;
+            font-size: 1.1rem;
+        }
+
         /* About Section */
         .about {
             background-color: white;
@@ -260,13 +341,15 @@
             height: 300px;
             border-radius: 50%;
             background: linear-gradient(135deg, rgba(255, 209, 102, 0.1) 0%, rgba(6, 214, 160, 0.1) 100%);
-            z-index: -1;
+            z-index: 0;
         }
 
         .about-content {
             display: flex;
-            gap: 50px;
-            align-items: center;
+            gap: 60px;
+            align-items: flex-start;
+            position: relative;
+            z-index: 1;
         }
 
         .about-text {
@@ -276,6 +359,40 @@
         .about-text p {
             margin-bottom: 20px;
             color: var(--gray);
+            font-size: 1.05rem;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .stat {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .stat:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-text {
+            color: var(--gray);
+            font-size: 0.9rem;
         }
 
         .about-skills {
@@ -286,7 +403,7 @@
             margin-bottom: 25px;
         }
 
-        .skill-name {
+        .skill-header {
             display: flex;
             justify-content: space-between;
             margin-bottom: 8px;
@@ -310,6 +427,42 @@
             transition: width 1.5s ease;
         }
 
+        /* Tech Stack */
+        .tech-stack {
+            background: linear-gradient(135deg, rgba(67, 97, 238, 0.03) 0%, rgba(6, 214, 160, 0.03) 100%);
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 20px;
+        }
+
+        .tech-item {
+            background: white;
+            border-radius: 12px;
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .tech-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .tech-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .tech-name {
+            font-weight: 500;
+            color: var(--darker);
+        }
+
         /* Projects Section */
         .projects-grid {
             display: grid;
@@ -321,7 +474,7 @@
             background-color: white;
             border-radius: 15px;
             overflow: hidden;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            box-shadow: var(--shadow);
             transition: var(--transition);
             position: relative;
             top: 0;
@@ -329,17 +482,25 @@
 
         .project-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+            box-shadow: var(--shadow-hover);
         }
 
         .project-image {
             height: 200px;
-            background: linear-gradient(45deg, #4361ee, #06d6a0);
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
             font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .project-content {
@@ -357,6 +518,27 @@
             color: var(--gray);
         }
 
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .project-tech span {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 15px;
+        }
+
         .project-link {
             display: inline-flex;
             align-items: center;
@@ -364,11 +546,13 @@
             text-decoration: none;
             font-weight: 500;
             transition: var(--transition);
+            font-size: 0.9rem;
         }
 
         .project-link i {
             margin-left: 8px;
             transition: var(--transition);
+            font-size: 0.9rem;
         }
 
         .project-link:hover {
@@ -380,13 +564,13 @@
         }
 
         /* Experience & Education */
-        .timeline {
+        .experience-timeline {
             position: relative;
             max-width: 900px;
             margin: 0 auto;
         }
 
-        .timeline::after {
+        .experience-timeline::after {
             content: '';
             position: absolute;
             width: 4px;
@@ -425,7 +609,7 @@
             padding: 25px;
             background-color: white;
             border-radius: 12px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            box-shadow: var(--shadow);
             position: relative;
         }
 
@@ -445,6 +629,10 @@
             font-weight: 500;
             display: block;
             margin-bottom: 10px;
+            background: rgba(6, 214, 160, 0.1);
+            padding: 5px 15px;
+            border-radius: 50px;
+            display: inline-block;
         }
 
         .timeline-item::after {
@@ -466,6 +654,36 @@
 
         .timeline-item:nth-child(even)::after {
             left: -13px;
+        }
+
+        /* Certificates */
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .certificate-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .certificate-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .certificate-card p {
+            color: var(--gray);
+            margin-bottom: 15px;
         }
 
         /* Contact Section */
@@ -512,7 +730,7 @@
 
         .contact-item:hover {
             transform: translateY(-5px);
-            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+            box-shadow: var(--shadow);
         }
 
         .contact-icon {
@@ -597,15 +815,15 @@
 
         @keyframes pulse {
             0% {
-                transform: scale(1);
+                transform: translate(-50%, -50%) scale(1);
             }
 
             50% {
-                transform: scale(1.05);
+                transform: translate(-50%, -50%) scale(1.05);
             }
 
             100% {
-                transform: scale(1);
+                transform: translate(-50%, -50%) scale(1);
             }
         }
 
@@ -631,7 +849,7 @@
                 flex-direction: column;
             }
 
-            .timeline::after {
+            .experience-timeline::after {
                 left: 31px;
             }
 
@@ -651,6 +869,16 @@
 
             .timeline-item:nth-child(odd)::after {
                 right: auto;
+            }
+
+            .hero-image::before {
+                width: 320px;
+                height: 320px;
+            }
+
+            .hero-image img {
+                width: 300px;
+                height: 300px;
             }
         }
 
@@ -678,7 +906,62 @@
             }
 
             .nav-links {
-                display: none;
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 40px;
+                transition: var(--transition);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .about-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero h2 {
+                font-size: 1.3rem;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image::before {
+                width: 280px;
+                height: 280px;
+            }
+
+            .hero-image img {
+                width: 260px;
+                height: 260px;
             }
         }
     </style>
@@ -690,6 +973,9 @@
         <div class="container">
             <nav>
                 <div class="logo">Ravi<span>raj</span></div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
                 <ul class="nav-links">
                     <li><a href="#home">Home</a></li>
                     <li><a href="#about">About</a></li>
@@ -706,15 +992,29 @@
         <div class="container">
             <div class="hero-content">
                 <h1>Raviraj Narayan Salunkhe</h1>
-                <h2>Full Stack Developer</h2>
-                <p>I create efficient and user-friendly web solutions using modern technologies like Java, React, and
-                    more. Passionate about building innovative applications that make a difference.</p>
+                <h2>Software Developer Engineer</h2>
+                <div class="hero-badges">
+                    <span class="badge">Java</span>
+                    <span class="badge">Spring Boot</span>
+                    <span class="badge">React.js</span>
+                    <span class="badge">Flutter</span>
+                    <span class="badge">Dart</span>
+                    <span class="badge">MERN Stack</span>
+
+                </div>
+                <p>Passionate developer with experience in building scalable web and mobile applications. Currently
+                    pursuing MCA with focus on innovative solutions and user-centric design.</p>
                 <div class="hero-buttons">
-                    <a href="#projects" class="btn btn-primary">View My Work</a>
-                    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                    <a href="#projects" class="btn btn-primary">
+                        <i class="fas fa-code"></i> View Projects
+                    </a>
+                    <a href="Raviraj_Narayan_Salunkhe_MCA.pdf" class="btn btn-secondary" download>
+                        <i class="fas fa-download"></i> Download Resume
+                    </a>
                 </div>
             </div>
             <div class="hero-image">
+                <!-- REPLACE WITH YOUR ACTUAL PHOTO -->
                 <img src="profile_img.jpeg" alt="Raviraj Salunkhe">
             </div>
         </div>
@@ -728,22 +1028,37 @@
             </div>
             <div class="about-content">
                 <div class="about-text">
-                    <p>My name is Raviraj Narayan Salunkhe, and I am from Pune. I completed my Bachelor's in Computer
-                        Applications from Abasaheb Garware College, and I am currently pursuing my Master's in Computer
-                        Applications from Zeal Education Society, Pune.</p>
-                    <p>Technically, I am confident in Java and Core Java for backend development, along with React for
-                        frontend development. During my academics, I worked on several projects including iParkSmart, a
-                        parking management system.</p>
-                    <p>I completed a three-month internship where I worked on a real-world project using Java
-                        technologies. My responsibilities included coding, debugging, and working with a team to
-                        implement new features.</p>
-                    <p>I am passionate about building efficient solutions and eager to contribute my skills to a dynamic
-                        team where I can learn and grow further.</p>
+                    <p>I'm a passionate Software Developer specializing in Full Stack Development and Mobile
+                        Applications. Currently pursuing my Master's in Computer Applications at Savitribai Phule Pune
+                        University, I bring hands-on experience from my internship at NBK Software Solutions where I
+                        contributed to the development of a Flutter mobile app with 1,000+ expected users.</p>
+
+                    <div class="about-stats">
+                        <div class="stat">
+                            <div class="stat-number">3+</div>
+                            <div class="stat-text">Projects Completed</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">25%</div>
+                            <div class="stat-text">Performance Improved</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number">10+</div>
+                            <div class="stat-text">Issues Resolved</div>
+                        </div>
+                    </div>
+
+                    <p>My technical expertise spans across Java, Spring Boot, React.js, Flutter, and various databases.
+                        I enjoy solving complex problems and creating efficient, user-friendly applications that make a
+                        real impact.</p>
+                    <p>I'm actively looking for opportunities where I can contribute my skills while continuing to learn
+                        and grow as a developer.</p>
                 </div>
                 <div class="about-skills">
+                    <h3 style="margin-bottom: 20px; color: var(--darker);">Technical Skills</h3>
                     <div class="skill">
-                        <div class="skill-name">
-                            <span>Java</span>
+                        <div class="skill-header">
+                            <span>Java & Spring Boot</span>
                             <span>85%</span>
                         </div>
                         <div class="skill-bar">
@@ -751,17 +1066,8 @@
                         </div>
                     </div>
                     <div class="skill">
-                        <div class="skill-name">
-                            <span>React</span>
-                            <span>75%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-level" data-width="75%"></div>
-                        </div>
-                    </div>
-                    <div class="skill">
-                        <div class="skill-name">
-                            <span>HTML/CSS</span>
+                        <div class="skill-header">
+                            <span>Flutter & Dart</span>
                             <span>80%</span>
                         </div>
                         <div class="skill-bar">
@@ -769,8 +1075,17 @@
                         </div>
                     </div>
                     <div class="skill">
-                        <div class="skill-name">
-                            <span>JavaScript</span>
+                        <div class="skill-header">
+                            <span>React.js & JavaScript</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" data-width="75%"></div>
+                        </div>
+                    </div>
+                    <div class="skill">
+                        <div class="skill-header">
+                            <span>MERN Stack</span>
                             <span>70%</span>
                         </div>
                         <div class="skill-bar">
@@ -778,14 +1093,85 @@
                         </div>
                     </div>
                     <div class="skill">
-                        <div class="skill-name">
-                            <span>Flutter</span>
-                            <span>65%</span>
+                        <div class="skill-header">
+                            <span>Databases</span>
+                            <span>75%</span>
                         </div>
                         <div class="skill-bar">
-                            <div class="skill-level" data-width="65%"></div>
+                            <div class="skill-level" data-width="75%"></div>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="tech-stack">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tech Stack</h2>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fab fa-java"></i>
+                    </div>
+                    <div class="tech-name">Java</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="tech-name">Spring Boot</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fab fa-react"></i>
+                    </div>
+                    <div class="tech-name">React.js</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fab fa-node-js"></i>
+                    </div>
+                    <div class="tech-name">Node.js</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fab fa-js-square"></i>
+                    </div>
+                    <div class="tech-name">JavaScript</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fab fa-flutter"></i>
+                    </div>
+                    <div class="tech-name">Flutter</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="tech-name">MySQL</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="tech-name">MongoDB</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fab fa-git-alt"></i>
+                    </div>
+                    <div class="tech-name">Git</div>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="tech-name">Firebase</div>
                 </div>
             </div>
         </div>
@@ -795,38 +1181,84 @@
     <section id="projects" class="projects">
         <div class="container">
             <div class="section-title">
-                <h2>My Projects</h2>
+                <h2>Featured Projects</h2>
+            </div>
+            <div class="section-subtitle">
+                Here are some of my recent projects that showcase my skills and experience
             </div>
             <div class="projects-grid">
+                <!-- AutoInsure Project -->
                 <div class="project-card">
-                    <div class="project-image">
-                        <i class="fas fa-parking"></i>
+                    <div class="project-image" style="background: linear-gradient(45deg, #4f46e5, #06d6a0);">
+                        <i class="fas fa-car"></i>
                     </div>
                     <div class="project-content">
-                        <h3>I Parked Smart</h3>
-                        <p>Built a web-based Smart Parking System for college campus parking to automate and streamline
-                            parking management. The system features virtual parking cards, real-time slot booking, and
-                            user-friendly access through separate admin and user modules.</p>
-                        <a href="https://github.com/RaviBCA123/I-PARK-SMART.git" class="project-link" target="_blank">
-                            View Project <i class="fas fa-arrow-right"></i>
-                        </a>
+                        <h3>AutoInsure</h3>
+                        <p>Motor Insurance Calculator mobile app with 1,000+ expected users in pilot phase. Features
+                            real-time calculations, secure payments via Razorpay, and Firebase backend.</p>
+                        <div class="project-tech">
+                            <span>Flutter</span>
+                            <span>Dart</span>
+                            <span>Firebase</span>
+                            <span>Razorpay</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://play.google.com/store/apps/details?id=com.autoInsure.motor_insurance_app&pcampaignid=web_share"
+                                class="project-link" target="_blank">
+                                <i class="fab fa-google-play"></i> Play Store
+                            </a>
+                        </div>
                     </div>
                 </div>
+
+                <!-- Digital Gatepass Project -->
                 <div class="project-card">
-                    <div class="project-image">
-                        <i class="fas fa-calendar-alt"></i>
+                    <div class="project-image" style="background: linear-gradient(45deg, #3b82f6, #8b5cf6);">
+                        <i class="fas fa-door-closed"></i>
                     </div>
                     <div class="project-content">
-                        <h3>Tech Fest Website</h3>
-                        <p>Created for college technical event where users can register for games and events. Features
-                            include event scheduling, participant registration, and information about various
-                            competitions.</p>
-                        <a href="https://github.com/RaviBCA123/TechFest_Website.git" class="project-link"
-                            target="_blank">
-                            View Project <i class="fas fa-arrow-right"></i>
-                        </a>
+                        <h3>Digital Gatepass</h3>
+                        <p>Intelligent gatepass solution replacing manual processes with role-based access, real-time
+                            status updates, and automated approval notifications.</p>
+                        <div class="project-tech">
+                            <span>Spring Boot</span>
+                            <span>Flutter</span>
+                            <span>Dart</span>
+                            <span>MySQL</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="#" class="project-link" target="_blank">
+                                <i class="fas fa-external-link-alt"></i> View Details
+                            </a>
+                        </div>
                     </div>
                 </div>
+
+                <!-- StockPilot Project -->
+                <div class="project-card">
+                    <div class="project-image" style="background: linear-gradient(45deg, #f59e0b, #ef4444);">
+                        <i class="fas fa-boxes"></i>
+                    </div>
+                    <div class="project-content">
+                        <h3>StockPilot</h3>
+                        <p>Full-stack Inventory Management System with admin dashboard for CRUD operations, product
+                            tracking, and stock management.</p>
+                        <div class="project-tech">
+                            <span>React.js</span>
+                            <span>Spring Boot</span>
+                            <span>MySQL</span>
+                            <span>REST API</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/RavirajSalunkhe24/StockPilot.git" class="project-link"
+                                target="_blank">
+                                <i class="fab fa-github"></i> View Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add more projects from your resume -->
             </div>
         </div>
     </section>
@@ -837,33 +1269,69 @@
             <div class="section-title">
                 <h2>Experience & Education</h2>
             </div>
-            <div class="timeline">
+            <div class="experience-timeline">
+                <!-- Experience -->
                 <div class="timeline-item">
                     <div class="timeline-content">
-                        <span class="date">Aug 2023 - Sep 2023</span>
-                        <h3>NBK Solutions</h3>
-                        <p><strong>Position:</strong> Flutter Developer</p>
-                        <p>Worked on real-world project using Flutter technology. Gained experience in mobile app
-                            development and working in a professional environment.</p>
+                        <span class="date">July 2025 - Present</span>
+                        <h3><a
+                                href="https://drive.google.com/file/d/1rnCui6EKrr9GCj2lVQI5hC8xQh17ubR-/view?usp=sharing">NBK
+                                Software Solutions</h3></a>
+                        <p><strong>Software Development Engineer Intern</strong></p>
+                        <p>Contributed to Flutter mobile app development, improved performance by 25%, resolved 10+
+                            major issues, and collaborated in agile development process.</p>
                     </div>
                 </div>
+
+                <!-- Education -->
                 <div class="timeline-item">
                     <div class="timeline-content">
-                        <span class="date">2022 - Present</span>
-                        <h3>Zeal Education Society, Pune</h3>
-                        <p><strong>Degree:</strong> Master of Computer Applications (MCA)</p>
-                        <p>Currently pursuing my master's degree with focus on advanced programming concepts and
-                            software development methodologies.</p>
+                        <span class="date">2024 - Present</span>
+                        <h3>Savitribai Phule Pune University</h3>
+                        <p><strong>Master of Computer Applications (MCA)</strong></p>
+                        <p>Currently pursuing master's degree with focus on advanced software development and computer
+                            applications.</p>
                     </div>
                 </div>
+
                 <div class="timeline-item">
                     <div class="timeline-content">
-                        <span class="date">2019 - 2022</span>
-                        <h3>Abasaheb Garware College, Pune</h3>
-                        <p><strong>Degree:</strong> Bachelor of Computer Applications (BCA)</p>
-                        <p>Completed my undergraduate studies with focus on programming fundamentals, database
+                        <span class="date">2021 - 2024</span>
+                        <h3>Savitribai Phule Pune University</h3>
+                        <p><strong>Bachelor of Computer Applications</strong></p>
+                        <p>Graduated with CGPA 9.08 (83.93%) with focus on programming fundamentals, database
                             management, and web technologies.</p>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section class="certificates">
+        <div class="container">
+            <div class="section-title">
+                <h2>Certificates</h2>
+            </div>
+            <div class="certificates-grid">
+                <div class="certificate-card">
+                    <h3><a href="https://drive.google.com/file/d/1rnCui6EKrr9GCj2lVQI5hC8xQh17ubR-/view?usp=sharing">Software
+                            Developer Engineer Intern</a></h3>
+                    <p>NBK Software Solutions</p>
+                </div>
+                <div class="certificate-card">
+                    <h3><a href="https://drive.google.com/file/d/1wxcgc8cuKRNzn8JAz3QKqcMnqOTcmfeZ/view?usp=sharing">MERN
+                            Stack Application Development</a></h3>
+                    <p>Comprehensive full-stack development certification</p>
+                </div>
+                <div class="certificate-card">
+                    <h3>Java Full Stack Developer</h3>
+                    <p>By Generation India</p>
+                </div>
+                <div class="certificate-card">
+                    <h3><a href="https://drive.google.com/file/d/1PYCUPWb0rTIPWfWqlpClTmoSHr0vqyrO/view?usp=sharing">JavaScript
+                            Developer</a></h3>
+                    <p>Code Academy Certification</p>
                 </div>
             </div>
         </div>
@@ -873,7 +1341,10 @@
     <section id="contact" class="contact">
         <div class="container">
             <div class="section-title">
-                <h2>Contact Me</h2>
+                <h2>Get In Touch</h2>
+            </div>
+            <div class="section-subtitle">
+                Feel free to reach out for collaborations or just to say hello!
             </div>
             <div class="contact-content">
                 <div class="contact-info">
@@ -901,18 +1372,22 @@
                         </div>
                         <div class="contact-text">
                             <h3>Location</h3>
-                            <p>Ambegaon Budruk, Pune-46</p>
+                            <p>Pune, Maharashtra, India</p>
                         </div>
                     </div>
                     <div class="social-links">
-                        <a href="https://www.linkedin.com/in/raviraj-salunkhe-633b2227a" target="_blank">
+                        <a href="https://www.linkedin.com/in/raviraj-salunkhe-633b2227a" target="_blank"
+                            title="LinkedIn">
                             <i class="fab fa-linkedin-in"></i>
                         </a>
-                        <a href="https://github.com/RaviBCA123" target="_blank">
+                        <a href="https://github.com/RaviBCA123" target="_blank" title="GitHub">
                             <i class="fab fa-github"></i>
                         </a>
-                        <a href="mailto:ravisalunkhe245@gmail.com">
+                        <a href="mailto:ravisalunkhe245@gmail.com" title="Email">
                             <i class="fas fa-envelope"></i>
+                        </a>
+                        <a href="#" title="Portfolio">
+                            <i class="fas fa-globe"></i>
                         </a>
                     </div>
                 </div>
@@ -923,11 +1398,41 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <p>&copy; 2023 Raviraj Salunkhe. All Rights Reserved.</p>
+            <p>&copy; 2024 Raviraj Narayan Salunkhe. All Rights Reserved.</p>
+            <p style="margin-top: 10px; opacity: 0.9; font-size: 0.9rem;">Full Stack & Mobile Developer</p>
         </div>
     </footer>
 
     <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active')
+                ? '<i class="fas fa-times"></i>'
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
         // Smooth scrolling for navigation links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -969,15 +1474,22 @@
             });
         }
 
-        // Initialize animations when page loads
-        window.addEventListener('load', function () {
+        // Initialize animations
+        window.addEventListener('load', () => {
             animateSkillBars();
             animateTimelineItems();
         });
 
-        // Animate elements on scroll
-        window.addEventListener('scroll', function () {
+        window.addEventListener('scroll', () => {
             animateTimelineItems();
+        });
+
+        // Add current year to footer
+        document.addEventListener('DOMContentLoaded', () => {
+            const yearSpan = document.querySelector('footer p');
+            if (yearSpan) {
+                yearSpan.innerHTML = yearSpan.innerHTML.replace('2024', new Date().getFullYear());
+            }
         });
     </script>
 </body>
